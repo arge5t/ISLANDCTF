@@ -1,0 +1,26 @@
+version: '3.8'
+
+services:
+  castle-easy:
+    build: .
+    environment:
+      - CHALLENGE_MODE=easy
+    ports:
+      - "2222:22"
+    restart: unless-stopped
+
+  castle-medium:
+    build: .
+    environment:
+      - CHALLENGE_MODE=medium
+    ports:
+      - "2223:22"
+    restart: unless-stopped
+
+  castle-hard:
+    build: .
+    environment:
+      - CHALLENGE_MODE=hard
+    ports:
+      - "2224:22"
+    restart: unless-stopped
